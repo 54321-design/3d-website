@@ -1,0 +1,72 @@
+<svg width="2237" height="1225" viewBox="0 0 2237 1225" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bG" x1="400" y1="200" x2="900" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFD84D"/>
+      <stop offset="100%" stop-color="#7A5500"/>
+    </linearGradient>
+    <linearGradient id="wG" x1="600" y1="150" x2="950" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE870"/>
+      <stop offset="100%" stop-color="#C89010"/>
+    </linearGradient>
+    <linearGradient id="tG" x1="400" y1="700" x2="700" y2="950" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D4A017"/>
+      <stop offset="100%" stop-color="#6A4400"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="2237" height="1225" fill="#111111"/>
+
+  <!-- ===== LARGE ORIGAMI BIRD (left-center) ===== -->
+  <g transform="translate(180, 80)">
+    <!-- Main body -->
+    <polygon points="160,820 420,300 680,680" fill="url(#bG)"/>
+    <!-- Dark fold -->
+    <polygon points="420,300 680,680 540,760" fill="#6A4800" opacity="0.6"/>
+    <!-- Light fold -->
+    <polygon points="420,300 320,560 200,640" fill="#FFD84D" opacity="0.2"/>
+
+    <!-- Upper wing -->
+    <polygon points="420,300 800,140 670,500" fill="url(#wG)"/>
+    <!-- Wing inner shadow -->
+    <polygon points="590,280 800,140 670,500" fill="#9A6C00" opacity="0.4"/>
+
+    <!-- Lower tail -->
+    <polygon points="160,820 330,920 490,720" fill="url(#tG)"/>
+    <polygon points="330,920 560,980 490,720" fill="#C8960E"/>
+
+    <!-- Head/beak -->
+    <polygon points="800,140 920,95 820,270" fill="#FFE870"/>
+    <polygon points="920,95 985,130 820,270" fill="#D4A017"/>
+
+    <!-- Chest highlight -->
+    <polygon points="420,300 600,370 550,650" fill="#FFD84D" opacity="0.15"/>
+
+    <!-- Origami fold lines -->
+    <line x1="420" y1="300" x2="680" y2="680" stroke="#4A2D00" stroke-width="3.5" opacity="0.5"/>
+    <line x1="420" y1="300" x2="160" y2="820" stroke="#4A2D00" stroke-width="2.5" opacity="0.35"/>
+    <line x1="420" y1="300" x2="800" y2="140" stroke="#FFE880" stroke-width="2" opacity="0.35"/>
+  </g>
+
+  <!-- ===== BRAND TEXT (right side) ===== -->
+  <!-- "Digi" -->
+  <text x="1120" y="520" font-family="'Arial', sans-serif" font-weight="700" font-size="200" fill="#FFFFFF" letter-spacing="-4">Digi</text>
+  <!-- "8" yellow -->
+  <text x="1527" y="520" font-family="'Arial Black', Arial, sans-serif" font-weight="900" font-size="200" fill="#F0C030">8</text>
+  <!-- "irds" -->
+  <text x="1618" y="520" font-family="'Arial', sans-serif" font-weight="700" font-size="200" fill="#FFFFFF" letter-spacing="-4">irds</text>
+  <!-- 360 superscript -->
+  <text x="1970" y="410" font-family="'Arial', sans-serif" font-weight="700" font-size="100" fill="#F0C030" letter-spacing="3">360</text>
+
+  <!-- Horizontal rule under name -->
+  <rect x="1120" y="560" width="1040" height="3" fill="#F0C030" opacity="0.3" rx="2"/>
+
+  <!-- "NFT COLLECTION" -->
+  <text x="1120" y="680" font-family="'Arial', sans-serif" font-weight="400" font-size="80" fill="#FFFFFF" opacity="0.45" letter-spacing="18">NFT COLLECTION</text>
+
+  <!-- Tagline -->
+  <text x="1120" y="790" font-family="'Arial', sans-serif" font-size="52" fill="#FFFFFF" opacity="0.28" letter-spacing="6">Own exclusive NFTs · Unlock rewards &amp; privileges</text>
+
+  <!-- "WE ARE DIGI BIRDS !" style line at bottom -->
+  <text x="1120" y="920" font-family="'Arial Black', Arial, sans-serif" font-weight="900" font-size="70" fill="#F0C030" letter-spacing="4">WE ARE DIGIBIRDS !</text>
+</svg>

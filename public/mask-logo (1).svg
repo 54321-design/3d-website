@@ -1,0 +1,39 @@
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="clip0_db360">
+      <rect width="1920" height="1080" fill="white"/>
+    </clipPath>
+    <linearGradient id="birdMask" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFD84D"/>
+      <stop offset="100%" stop-color="#7A5500"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#clip0_db360)">
+    <rect width="1920" height="1080" fill="black"/>
+
+    <!-- Origami bird watermark (large, center-left, subtle) -->
+    <g transform="translate(100, 80)" opacity="0.12">
+      <polygon points="120,900 380,280 680,700" fill="#FFD84D"/>
+      <polygon points="380,280 760,130 640,490" fill="#FFE870"/>
+      <polygon points="120,900 300,1000 480,760" fill="#D4A017"/>
+      <polygon points="300,1000 530,1050 480,760" fill="#C8960E"/>
+      <polygon points="760,130 870,90 780,260" fill="#FFE870"/>
+      <polygon points="870,90 930,120 780,260" fill="#D4A017"/>
+    </g>
+
+    <!-- Main brand text mask -->
+    <!-- "Digi" -->
+    <text x="200" y="500" font-family="'Arial', sans-serif" font-weight="700" font-size="260" fill="black" letter-spacing="-5">Digi</text>
+    <!-- "8" yellow accent -->
+    <text x="760" y="500" font-family="'Arial Black', Arial, sans-serif" font-weight="900" font-size="260" fill="black">8</text>
+    <!-- "irds" -->
+    <text x="872" y="500" font-family="'Arial', sans-serif" font-weight="700" font-size="260" fill="black" letter-spacing="-5">irds</text>
+    <!-- 360 -->
+    <text x="1530" y="350" font-family="'Arial', sans-serif" font-weight="700" font-size="130" fill="black" letter-spacing="4">360</text>
+
+    <!-- Second row: NFT COLLECTION -->
+    <text x="200" y="720" font-family="'Arial', sans-serif" font-weight="900" font-size="160" fill="black" letter-spacing="30">NFT</text>
+    <text x="620" y="720" font-family="'Arial', sans-serif" font-weight="400" font-size="140" fill="black" letter-spacing="12">COLLECTION</text>
+  </g>
+</svg>
