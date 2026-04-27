@@ -25,47 +25,90 @@ const Showcase = () => {
     }, [isTablet])
 
     return (
-        <section id="showcase">
-            <div className="media">
-                <video src="/videos/game.mp4" loop muted autoPlay playsInline />
-                <div className="mask">
-                    <img src="/mask-logo3.svg" />
+        <section id="showcase" style={{ position: 'relative', width: '100%', height: '100vh', overflow: 'hidden' }}>
+            {/* Full screen video */}
+            <div className="media" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}>
+                <video
+                    src="/videos/game.mp4"
+                    loop
+                    muted
+                    autoPlay
+                    playsInline
+                    style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover',
+                        display: 'block',
+                    }}
+                />
+
+                {/* Dark overlay so text is readable */}
+                <div style={{
+                    position: 'absolute',
+                    inset: 0,
+                    background: 'rgba(0, 0, 0, 0.45)',
+                    zIndex: 1,
+                }} />
+
+                {/* Logo mask centered on video */}
+                <div className="mask" style={{
+                    position: 'absolute',
+                    inset: 0,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    zIndex: 2,
+                }}>
+                    <img
+                        src="/mask-logo3.svg"
+                        style={{ width: 'clamp(300px, 40vw, 600px)', height: 'auto' }}
+                    />
                 </div>
             </div>
 
-            <div className="content">
-                <div className="wrapper">
+            {/* Content overlay at bottom */}
+            <div className="content" style={{
+                position: 'absolute',
+                bottom: 0,
+                left: 0,
+                right: 0,
+                zIndex: 3,
+                padding: '3rem 4rem',
+                background: 'linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 100%)',
+            }}>
+                <div className="wrapper" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '2rem' }}>
                     <div className="lg:max-lg">
-                        <h2>Dreams Market on Solana</h2>
+                        <h2 style={{ color: '#fff', fontSize: 'clamp(1.5rem, 3vw, 2.5rem)', fontWeight: '800', marginBottom: '1rem' }}>
+                            Growth That's Measurable
+                        </h2>
 
                         <div className="space-y-5 mt-7 pe-10">
-                            <p>
-                                Powered by {" "}
-                                <span className="text-white">
-                                    Solana's high-performance blockchain
+                            <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '0.95rem', lineHeight: 1.7 }}>
+                                Powered by{" "}
+                                <span className="text-white" style={{ color: '#fff', fontWeight: '600' }}>
+                                    data-driven strategies and creative excellence
                                 </span>
-                                , Dreams Market delivers
+                                , DigiBirds360 delivers
                             </p>
-                            <p>
-                                Lightning-fast transactions with near-zero fees. Dreams Market lets you trade, stake, and earn rewards on the most efficient blockchain network in crypto.
+                            <p style={{ color: 'rgba(255,255,255,0.75)', fontSize: '0.95rem', lineHeight: 1.7 }}>
+                                Full-spectrum digital marketing — from SEO and paid ads to social media and content — engineered to drive real, measurable results for your brand.
                             </p>
-                            <p>
-                                Dreams Market combines cutting-edge DeFi technology with gamified rewards, making trading both profitable and exciting. Win exclusive prizes including supercars, NFTs, and more.
+                            <p className="text-primary" style={{ color: '#f5a623', fontWeight: '600' }}>
+                                Explore our services and results
                             </p>
-                            <p className="text-primary">Explore Dreams Market trading platform</p>
                         </div>
                     </div>
 
-                    <div className="max-w-3xs space-y-14">
-                        <div className="space-y-2">
-                            <p>Up to</p>
-                            <h3>65,000 TPS</h3>
-                            <p>transaction speed on Solana</p>
+                    <div className="max-w-3xs space-y-14" style={{ display: 'flex', gap: '3rem' }}>
+                        <div className="space-y-2" style={{ textAlign: 'center' }}>
+                            <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.8rem' }}>Over</p>
+                            <h3 style={{ color: '#fff', fontSize: '2rem', fontWeight: '800', margin: '0.25rem 0' }}>200+ Clients</h3>
+                            <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.8rem' }}>served across industries</p>
                         </div>
-                        <div className="space-y-2">
-                            <p>Near</p>
-                            <h3>$0.00025</h3>
-                            <p>average transaction fee</p>
+                        <div className="space-y-2" style={{ textAlign: 'center' }}>
+                            <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.8rem' }}>Average</p>
+                            <h3 style={{ color: '#fff', fontSize: '2rem', fontWeight: '800', margin: '0.25rem 0' }}>4.8x ROI</h3>
+                            <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.8rem' }}>delivered on ad spend</p>
                         </div>
                     </div>
                 </div>

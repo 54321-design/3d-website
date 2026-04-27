@@ -18,7 +18,6 @@ const CarLandingSection = () => {
   const sendMessage = useCallback((type) => {
     const iframeWindow = iframeRef.current?.contentWindow;
     if (!iframeWindow) return;
-
     iframeWindow.postMessage({ type }, window.location.origin);
   }, []);
 
@@ -31,8 +30,51 @@ const CarLandingSection = () => {
   }, []);
 
   return (
-    <section className="immersive-stage" id="drive">
-      <div className="immersive-stage__grid">
+    <section
+      className="immersive-stage"
+      id="drive"
+      style={{ position: 'relative', overflow: 'hidden', minHeight: '100vh' }}
+    >
+      {/* Fullscreen video background */}
+      <video
+        src="/videos/game.mp4"
+        autoPlay
+        loop
+        muted
+        playsInline
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          zIndex: 0,
+        }}
+      />
+
+      {/* Strong dark overlay — 75% dark so content is clear */}
+      <div style={{
+        position: 'absolute',
+        inset: 0,
+        background: 'rgba(0, 0, 0, 0.75)',
+        zIndex: 1,
+      }} />
+
+      {/* Hidden iframe — keeps postMessage / "View Our Work" button working */}
+      <iframe
+        ref={iframeRef}
+        src="/car-landing.html"
+        title="DigiBirds360 immersive preview"
+        scrolling="no"
+        loading="lazy"
+        style={{ display: 'none' }}
+      />
+
+      {/* Main content grid — sits on top of video */}
+      <div className="immersive-stage__grid" style={{ position: 'relative', zIndex: 2 }}>
+
+        {/* LEFT COPY — completely unchanged */}
         <div className="immersive-stage__copy">
           <span className="eyebrow-chip">
             <span className="dot" />
@@ -71,17 +113,9 @@ const CarLandingSection = () => {
           </div>
         </div>
 
+        {/* RIGHT — stats only, no iframe visible */}
         <div className="immersive-stage__media">
           <div className="immersive-stage__glow" />
-          <div className="immersive-stage__frame">
-            <iframe
-              ref={iframeRef}
-              src="/car-landing.html"
-              title="DigiBirds360 immersive preview"
-              scrolling="no"
-              loading="lazy"
-            />
-          </div>
           <div className="immersive-stage__metrics">
             {telemetry.map(({ label, value }) => (
               <article key={label}>
@@ -91,6 +125,7 @@ const CarLandingSection = () => {
             ))}
           </div>
         </div>
+
       </div>
     </section>
   );
