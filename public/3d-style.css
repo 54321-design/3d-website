@@ -57,10 +57,11 @@
 }
 .banner .content h1 {
   font-family: 'ICA Rubrik';
-  font-size: 16em;
+  font-size: clamp(4rem, 10vw, 16em);
   line-height: 1em;
   color: #25283b;
   position: relative;
+  white-space: nowrap;
 }
 .banner .content h1::after {
   position: absolute;

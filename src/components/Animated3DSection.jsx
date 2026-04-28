@@ -41,7 +41,7 @@ const Animated3DSection = () => {
       </div>
 
       <div className="content">
-        <h1 data-content="OUR WORK">OUR</h1>
+        <h1 data-content="OUR WORK">OUR WORK</h1>
         <div className="author">
           <h2>DIGIBIRDS360</h2>
           <p><b>Our Portfolio</b></p>

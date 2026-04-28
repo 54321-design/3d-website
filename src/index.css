@@ -1,9 +1,8 @@
+/* stylelint-disable at-rule-no-unknown */
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-/* stylelint-disable at-rule-no-unknown */
-
 @font-face {
   font-family: "Regular";
   src: url("/fonts/regular.otf");
@@ -66,15 +65,23 @@ body {
   }
 
   .flex-between {
-    @apply flex items-center justify-between;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
   }
 
   .col-center {
-    @apply flex flex-col items-center justify-center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
   }
 
   .abs-center {
-    @apply absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
   }
 
   .h3-semibold {
@@ -86,7 +93,9 @@ body {
   }
 
   .small-medium {
-    @apply font-medium text-xs;
+    font-weight: 500;
+    font-size: 0.75rem;
+    line-height: 1rem;
   }
 
   header {
@@ -104,7 +113,10 @@ body {
       }
 
       ul {
-        @apply flex-center gap-8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
 
         a {
           @apply hidden md:block text-white opacity-80 font-regular text-sm cursor-pointer hover:opacity-100 transition-all duration-300 ease-in-out;
@@ -112,7 +124,15 @@ body {
       }
 
       .connect-wallet-btn {
-        @apply relative bg-white text-black font-semibold px-6 py-2.5 rounded-full cursor-pointer transition-all duration-300 ease-out overflow-hidden;
+        position: relative;
+        background-color: #ffffff;
+        color: #000000;
+        font-weight: 600;
+        padding: 0.625rem 1.5rem;
+        border-radius: 9999px;
+        cursor: pointer;
+        transition: all 300ms cubic-bezier(0, 0, 0.2, 1);
+        overflow: hidden;
         border: 1px solid rgba(255, 255, 255, 0.2);
       }
 
@@ -158,7 +178,7 @@ body {
   }
 
   .immersive-stage {
-    @apply container mx-auto px-5 2xl:px-0 mt-24;
+    @apply container mx-auto px-5 2xl:px-0 ;
     position: relative;
     isolation: isolate;
   }
@@ -262,32 +282,26 @@ body {
   }
 
   #hero {
-    @apply h-fit lg:h-[80vh] col-center mt-40 lg:mt-20 2xl:mt-[7vh];
+  @apply relative w-screen overflow-hidden;
+  height: 100vh;  /* ← fullscreen, no margin */
 
-    div {
-      @apply relative z-10 col-center lg:translate-y-16;
-
-      h1 {
-        @apply font-semibold lg:text-3xl 2xl:text-5xl text-white;
-      }
-
-      img {
-        @apply container mx-auto w-2/3;
-      }
-    }
-
-    video {
-      @apply mx-auto lg:translate-y-5 2xl:translate-y-0;
-    }
-
-    button {
-      @apply relative z-10 bg-primary text-white py-2 px-6 mt-10 lg:mt-0 mb-5 rounded-full font-semibold text-lg cursor-pointer hover:bg-white hover:text-black transition-all duration-300 ease-in-out;
-    }
-
-    p {
-      @apply lg:h3-semibold base-semibold;
-    }
+  div {
+    @apply relative z-10 col-center;
   }
+
+  video {
+    @apply absolute inset-0 w-full h-full object-cover object-center;
+    z-index: 1;
+  }
+
+  button {
+    @apply relative z-10 bg-primary text-white py-2 px-6 mt-10 lg:mt-0 mb-5 rounded-full font-semibold text-lg cursor-pointer hover:bg-white hover:text-black transition-all duration-300 ease-in-out;
+  }
+
+  p {
+    @apply lg:h3-semibold base-semibold;
+  }
+}
 
   #product-viewer {
     @apply container relative min-h-[93vh] mx-auto px-5 2xl:px-0 mt-40;
@@ -432,7 +446,8 @@ body {
   }
 
   #features {
-    @apply pt-40 relative;
+    padding-top: 10rem;
+    position: relative;
 
     h2 {
       @apply text-white font-semibold text-3xl lg:text-7xl text-center max-w-3xl mx-auto;
@@ -451,15 +466,29 @@ body {
     }
   }
 
-  #highlights {
-    @apply container mx-auto lg:py-40 max-lg:px-5;
+ #highlights {
+  @apply container mx-auto lg:py-40 max-lg:px-5;
+  overflow: hidden;
 
-    h2 {
-      @apply text-white font-semibold text-3xl lg:text-7xl text-center max-w-3xl mx-auto;
-    }
+  h2 {
+    @apply text-white font-semibold text-3xl lg:text-5xl text-center max-w-3xl mx-auto;
+  }
 
     h3 {
-      @apply text-[#F5F5F7] font-semibold text-xl lg:text-3xl text-center mt-10;
+    color: #F5F5F7;
+    font-weight: 600;
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    text-align: center;
+    margin-top: 2.5rem;
+  }
+
+  }
+
+  @media (min-width: 1024px) {
+    h3 {
+      font-size: 1.875rem;
+      line-height: 2.25rem;
     }
 
     .masonry {
@@ -497,7 +526,12 @@ body {
         }
 
         .apple-gradient {
-          @apply p-10 rounded-3xl flex items-center gap-7 relative;
+          padding: 2.5rem;
+          border-radius: 1.5rem;
+          display: flex;
+          align-items: center;
+          gap: 1.75rem;
+          position: relative;
           background: #1d1d1f;
           background-clip: padding-box;
           border: 3px solid transparent;

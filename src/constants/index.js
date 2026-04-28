@@ -1,5 +1,5 @@
 const navLinks = [
-    { label: "Services", href: "#drive" },
+    { label: "Services", href: "#home" },
     { label: "Results",  href: "#highlights" },
     { label: "Portfolio",href: "#nft-collection" },
     { label: "Pricing",  href: "#waitlist" },

@@ -28,12 +28,12 @@ const Highlights = () => {
                 <div className="left-column">
                     <div>
                         {/* Replace /laptop.png with a team/office image e.g. /office-team.png */}
-                        <img src="/laptop.png" alt="Strategy" />
+                        <img src="/laptop.png" alt="Strategy" style={{ maxWidth: '80px', height: 'auto' }} />
                         <p>Data-driven strategies that deliver real, measurable growth for your brand.</p>
                     </div>
                     <div>
                         {/* Replace /sun.png with a results/chart image e.g. /results.png */}
-                        <img src="/sun.png" alt="ROI" />
+                        <img src="/sun.png" alt="ROI" style={{ maxWidth: '80px', height: 'auto' }} />
                         <p>Guaranteed <br />
                             ROI-focused <br />
                             campaigns.</p>
@@ -42,13 +42,13 @@ const Highlights = () => {
                 <div className="right-column">
                     <div className="apple-gradient">
                         {/* Replace /ai.png with a social media image e.g. /social.png */}
-                        <img src="/ai.png" alt="Social Media" />
+                        <img src="/ai.png" alt="Social Media" style={{ maxWidth: '80px', height: 'auto' }} />
                         <p>Build a powerful <br />
                             <span>social media presence.</span></p>
                     </div>
                     <div>
                         {/* Replace /battery.png with a growth image e.g. /growth.png */}
-                        <img src="/battery.png" alt="Growth" />
+                        <img src="/battery.png" alt="Growth" style={{ maxWidth: '80px', height: 'auto' }} />
                         <p>Achieve up to
                             <span className="green-gradient">{' '}3× revenue{' '}</span>
                             growth with Digibirds360.

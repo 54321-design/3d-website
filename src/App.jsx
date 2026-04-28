@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import NavBar from "./components/NavBar.jsx";
 import CarLandingSection from "./components/CarLandingSection.jsx";
 import BannerSection from "./components/BannerSection.jsx";
@@ -16,22 +17,27 @@ import Footer from "./components/Footer.jsx";
 gsap.registerPlugin(ScrollTrigger)
 
 const App = () => {
-    return (
-        <main>
-            <NavBar />
-            <CarLandingSection />
-            <Hero />
-            <BannerSection />
-            <Performance />
-            {/* <ProductViewer /> */}
-            <Showcase />
-            <Animated3DSection />
-            <Features />
-            <Highlights />
-            <Waitlist />
-            <Footer />
-        </main>
-    )
+    useEffect(() => {
+        // Force scroll to top on every page load
+        window.history.scrollRestoration = 'manual';
+        window.scrollTo(0, 0);
+    }, []);
+
+return (
+    <main>
+        <NavBar />
+        <Hero />                {/* intro video */}
+        <BannerSection />       {/* text + CTA — no video, gives relief */}
+        <CarLandingSection />   {/* services section */}
+        <Performance />
+        <Animated3DSection />   {/* 3D carousel */}
+        <Showcase />            {/* showcase video — now spaced out */}
+        <Features />
+        <Highlights />
+        <Waitlist />
+        <Footer />
+    </main>
+)
 }
 
 export default App

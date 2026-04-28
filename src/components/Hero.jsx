@@ -9,10 +9,11 @@ const Hero = () => {
         const video = videoRef.current;
         if (!video) return;
 
-        // Play video immediately on load
-        video.play();
+        video.play().catch(() => {
+            // Autoplay blocked — show text immediately as fallback
+            gsap.set(textRef.current, { opacity: 1, y: 0 });
+        });
 
-        // When laptop fully opens — fade in text
         video.onended = () => {
             gsap.to(textRef.current, {
                 opacity: 1,
@@ -24,21 +25,35 @@ const Hero = () => {
     }, []);
 
     return (
-        <section id="hero" style={{ position: 'relative' }}>
-            <div>
-                <h1>Welcome to Digibirds360</h1>
-                <p>Where Brands Take Flight in the Digital World</p>
-            </div>
-
+        <section
+            id="hero"
+            style={{
+                position: 'relative',
+                width: '100%',
+                height: '100vh',
+                overflow: 'hidden',
+                backgroundColor: '#000',
+            }}
+        >
+            {/* Video covers full section */}
             <video
                 ref={videoRef}
                 src="/videos/hero.mp4"
                 muted
                 playsInline
                 preload="auto"
+                style={{
+                    position: 'absolute',
+                    inset: 0,
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'cover',
+                    objectPosition: 'center',
+                    zIndex: 1,
+                }}
             />
 
-            {/* Text appears after laptop fully opens */}
+            {/* Text overlay — appears after video ends */}
             <div
                 ref={textRef}
                 style={{
